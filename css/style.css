@@ -1,0 +1,85 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #182334;
+  background: #f5f6f8;
+  line-height: 1.45;
+  --borda: #8490a0;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+main { max-width: 120rem; margin: auto; padding: 1rem; }
+header { padding-bottom: .8rem; border-bottom: 1px solid #cdd2da; }
+h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.instrucao { margin: .9rem 0 .65rem; }
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legenda li { padding: .15rem .55rem; border: 1px solid var(--borda); border-radius: .25rem; font-size: .875rem; }
+.situacao {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin: .75rem 0;
+  padding: .55rem .7rem;
+  background: #edf2fa;
+  border-left: .2rem solid #27558a;
+  overflow-wrap: anywhere;
+}
+
+.disponivel { background: #fff; }
+.bloqueada, .opcao { background: #e1e4e8; }
+.cursando { background: #ffe7a0; }
+.concluida { background: #bce7c9; }
+#fluxograma { display: grid; gap: 1rem; }
+.periodo { display: grid; gap: .5rem; min-width: 0; }
+.periodo h2 {
+  padding: .35rem;
+  border: 1px solid var(--borda);
+  text-align: center;
+  font-size: 1rem;
+  background: #fff;
+}
+.cartao {
+  font: inherit;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+button.cartao { cursor: pointer; }
+button.cartao.bloqueada { cursor: default; }
+.horas {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  border-right: 1px solid var(--borda);
+  font-size: .75rem;
+}
+.conteudo { display: grid; align-content: center; gap: .25rem; padding: .4rem; }
+.nome { font-weight: 650; }
+.estado { font-size: .75rem; }
+:focus-visible { outline: 2px solid #205994; outline-offset: 2px; }
+footer { margin-top: 1rem; font-size: .875rem; }
+
+@media (min-width: 60rem) {
+  #fluxograma {
+    grid-template-columns: repeat(10, minmax(9.5rem, 1fr));
+    align-items: start;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: .3rem .2rem .7rem;
+  }
+  .periodo { grid-template-rows: 2rem repeat(7, minmax(7.25rem, auto)); gap: .4rem; }
+  .cartao { grid-row: var(--linha); font-size: .82rem; grid-template-columns: 1.9rem minmax(0, 1fr); }
+}

@@ -1,0 +1,702 @@
+{
+  "id": "grade-antiga",
+  "nome": "Grade antiga",
+  "versao": 2,
+  "provisoria": false,
+  "curso": "Engenharia de Computação",
+  "instituicao": "UEMA",
+  "aviso": "Fonte: Fluxograma EngCompUEMA. O documento informa cargas horárias e pré-requisitos por setas. Os créditos não constam no PDF.",
+  "disciplinas": [
+    {
+      "id": "leitura-textual",
+      "nome": "Leitura e Produção Textual",
+      "periodo": 1,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "matematica-discreta",
+      "nome": "Matemática Discreta",
+      "periodo": 1,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "calculo-1",
+      "nome": "Cálculo Diferencial e Integral de uma variável",
+      "periodo": 1,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "algoritmos",
+      "nome": "Algoritmos",
+      "periodo": 1,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "geometria-algebra",
+      "nome": "Geometria Analítica e Álgebra Linear",
+      "periodo": 1,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "quimica",
+      "nome": "Química Geral",
+      "periodo": 1,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "metodologia",
+      "nome": "Metodologia Científica",
+      "periodo": 2,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "mecanica-calor-ondas",
+      "nome": "Fundamentos de Mecânica, Calor e Ondas",
+      "periodo": 2,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-1"
+      ]
+    },
+    {
+      "id": "economia-responsabilidade-socioambiental",
+      "nome": "Economia e Responsabilidade Socioambiental",
+      "periodo": 2,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "calculo-2",
+      "nome": "Cálculo Diferencial e Integral de várias variáveis",
+      "periodo": 2,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-1"
+      ]
+    },
+    {
+      "id": "linguagem-programacao",
+      "nome": "Linguagem de Programação",
+      "periodo": 2,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "algoritmos"
+      ]
+    },
+    {
+      "id": "expressao-grafica-antiga",
+      "nome": "Expressão Gráfica",
+      "periodo": 2,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "geometria-algebra"
+      ]
+    },
+    {
+      "id": "mecanica-solidos",
+      "nome": "Mecânica dos Sólidos",
+      "periodo": 3,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "mecanica-calor-ondas"
+      ]
+    },
+    {
+      "id": "eletricidade-magnetismo",
+      "nome": "Fundamentos de Eletricidade, Magnetismo e Óptica",
+      "periodo": 3,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "mecanica-calor-ondas"
+      ]
+    },
+    {
+      "id": "estatistica-metodos-estocasticos",
+      "nome": "Estatística e Métodos Estocásticos",
+      "periodo": 3,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-2"
+      ]
+    },
+    {
+      "id": "calculo-numerico",
+      "nome": "Cálculo Numérico",
+      "periodo": 3,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-2"
+      ]
+    },
+    {
+      "id": "equacoes-diferenciais",
+      "nome": "Equações Diferenciais e Aplicações",
+      "periodo": 3,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-2"
+      ]
+    },
+    {
+      "id": "estrutura-dados-basica",
+      "nome": "Estrutura de Dados Básica",
+      "periodo": 3,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "linguagem-programacao"
+      ]
+    },
+    {
+      "id": "transportes",
+      "nome": "Fenômenos de Transportes",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "mecanica-calor-ondas"
+      ]
+    },
+    {
+      "id": "fisica-moderna",
+      "nome": "Fundamentos de Física Moderna",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "eletricidade-magnetismo"
+      ]
+    },
+    {
+      "id": "circuitos-eletricos",
+      "nome": "Circuitos Elétricos",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "eletricidade-magnetismo"
+      ]
+    },
+    {
+      "id": "calculo-numerico-avancado",
+      "nome": "Cálculo Numérico Avançado",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "calculo-numerico"
+      ]
+    },
+    {
+      "id": "variaveis-complexas",
+      "nome": "Variáveis Complexas",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "equacoes-diferenciais"
+      ]
+    },
+    {
+      "id": "estrutura-dados-avancada",
+      "nome": "Estrutura de Dados Avançada",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "estrutura-dados-basica"
+      ]
+    },
+    {
+      "id": "materiais",
+      "nome": "Ciência e Tecnologia dos Materiais",
+      "periodo": 4,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "quimica"
+      ]
+    },
+    {
+      "id": "redes-basica",
+      "nome": "Redes de Computadores Básica",
+      "periodo": 5,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "eletronica-analogica",
+      "nome": "Eletrônica Analógica",
+      "periodo": 5,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "circuitos-eletricos"
+      ]
+    },
+    {
+      "id": "eletronica-digital",
+      "nome": "Eletrônica Digital",
+      "periodo": 5,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "circuitos-eletricos"
+      ]
+    },
+    {
+      "id": "sinais",
+      "nome": "Análise e Processamento de Sinais",
+      "periodo": 5,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "variaveis-complexas"
+      ]
+    },
+    {
+      "id": "banco-dados",
+      "nome": "Banco de Dados",
+      "periodo": 5,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "estrutura-dados-avancada"
+      ]
+    },
+    {
+      "id": "poo",
+      "nome": "Programação Orientada a Objetos",
+      "periodo": 5,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "estrutura-dados-avancada"
+      ]
+    },
+    {
+      "id": "arquitetura-computadores",
+      "nome": "Arquitetura e Organização de Computadores",
+      "periodo": 5,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "redes-avancada",
+      "nome": "Redes de Computadores Avançada",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "redes-basica"
+      ]
+    },
+    {
+      "id": "engenharia-eletromagnetica",
+      "nome": "Engenharia Eletromagnética",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "eletricidade-magnetismo"
+      ]
+    },
+    {
+      "id": "microprocessadores",
+      "nome": "Microprocessadores e Microcontroladores",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "eletronica-digital"
+      ]
+    },
+    {
+      "id": "controle-classico",
+      "nome": "Controle Clássico",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "sinais"
+      ]
+    },
+    {
+      "id": "principios-comunicacoes",
+      "nome": "Princípios de Comunicações",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "sinais"
+      ]
+    },
+    {
+      "id": "engenharia-software",
+      "nome": "Engenharia de Software",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "sistemas-operacionais",
+      "nome": "Sistemas Operacionais",
+      "periodo": 6,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "arquitetura-computadores"
+      ]
+    },
+    {
+      "id": "cinematica-mecanismos",
+      "nome": "Cinemática dos Mecanismos",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "mecanica-solidos"
+      ]
+    },
+    {
+      "id": "computacao-grafica",
+      "nome": "Computação Gráfica",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": []
+    },
+    {
+      "id": "sistemas-embarcados",
+      "nome": "Sistemas Embarcados",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "microprocessadores"
+      ]
+    },
+    {
+      "id": "comunicacoes-digitais",
+      "nome": "Comunicações Digitais",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "principios-comunicacoes"
+      ]
+    },
+    {
+      "id": "inteligencia-artificial",
+      "nome": "Inteligência Artificial",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "estrutura-dados-avancada"
+      ]
+    },
+    {
+      "id": "analise-projeto-sistemas",
+      "nome": "Análise e Projeto de Sistemas",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "engenharia-software"
+      ]
+    },
+    {
+      "id": "teoria-computacao-compiladores",
+      "nome": "Teoria da Computação e Compiladores",
+      "periodo": 7,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "estrutura-dados-basica"
+      ]
+    },
+    {
+      "id": "cabeamento",
+      "nome": "Infraestrutura de Cabeamento Elétrico e Lógico",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "redes-avancada"
+      ]
+    },
+    {
+      "id": "instrumentacao",
+      "nome": "Instrumentação Eletrônica",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "microprocessadores"
+      ]
+    },
+    {
+      "id": "automacao-industrial",
+      "nome": "Automação Industrial",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "microprocessadores",
+        "controle-classico"
+      ]
+    },
+    {
+      "id": "redes-opticas",
+      "nome": "Redes de Comunicações Ópticas",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "comunicacoes-digitais"
+      ]
+    },
+    {
+      "id": "sistemas-inteligentes",
+      "nome": "Sistemas Inteligentes",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "inteligencia-artificial"
+      ]
+    },
+    {
+      "id": "visao-computacional",
+      "nome": "Visão Computacional",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "inteligencia-artificial"
+      ]
+    },
+    {
+      "id": "gestao-projetos",
+      "nome": "Gestão de Projetos",
+      "periodo": 8,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "engenharia-software"
+      ]
+    },
+    {
+      "id": "projeto-tcc",
+      "nome": "Projeto de Trabalho de Conclusão de Curso",
+      "periodo": 9,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "tcc",
+      "preRequisitos": [
+        "metodologia"
+      ]
+    },
+    {
+      "id": "estagio-1",
+      "nome": "Estágio I",
+      "periodo": 9,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "estagio",
+      "preRequisitos": []
+    },
+    {
+      "id": "comunicacao-movel-radio",
+      "nome": "Sistemas de Comunicação Móvel e de Rádio Acesso",
+      "periodo": 9,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "obrigatoria",
+      "preRequisitos": [
+        "comunicacoes-digitais"
+      ]
+    },
+    {
+      "id": "optativa-1",
+      "nome": "Optativa I",
+      "periodo": 9,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": []
+    },
+    {
+      "id": "optativa-2",
+      "nome": "Optativa II",
+      "periodo": 9,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": []
+    },
+    {
+      "id": "libras",
+      "nome": "Libras",
+      "periodo": 9,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": [],
+      "opcaoOptativa": true,
+      "linha": 8
+    },
+    {
+      "id": "tcc",
+      "nome": "Trabalho de Conclusão de Curso",
+      "periodo": 10,
+      "cargaHoraria": 0,
+      "creditos": null,
+      "tipo": "tcc",
+      "preRequisitos": [
+        "projeto-tcc"
+      ]
+    },
+    {
+      "id": "estagio-2",
+      "nome": "Estágio II",
+      "periodo": 10,
+      "cargaHoraria": 90,
+      "creditos": null,
+      "tipo": "estagio",
+      "preRequisitos": [
+        "estagio-1"
+      ]
+    },
+    {
+      "id": "atividade-complementar",
+      "nome": "Atividade Complementar",
+      "periodo": 10,
+      "cargaHoraria": 45,
+      "creditos": null,
+      "tipo": "atividade-complementar",
+      "preRequisitos": []
+    },
+    {
+      "id": "controle-moderno",
+      "nome": "Controle Moderno",
+      "periodo": 10,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": [],
+      "opcaoOptativa": true
+    },
+    {
+      "id": "sistemas-distribuidos",
+      "nome": "Sistemas Distribuídos",
+      "periodo": 10,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": [],
+      "opcaoOptativa": true
+    },
+    {
+      "id": "robotica",
+      "nome": "Robótica",
+      "periodo": 10,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": [],
+      "opcaoOptativa": true
+    },
+    {
+      "id": "topicos-emergentes",
+      "nome": "Tópicos Emergentes",
+      "periodo": 10,
+      "cargaHoraria": 60,
+      "creditos": null,
+      "tipo": "optativa",
+      "preRequisitos": [],
+      "opcaoOptativa": true
+    }
+  ]
+}

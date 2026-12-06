@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxograma de Engenharia de Computação · UEMA</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Engenharia de Computação</h1>
+      <p>UEMA · Fluxograma da grade antiga</p>
+    </header>
+    <p class="instrucao">Clique para marcar <strong>Cursando</strong>. Clique de novo para marcar <strong>Concluída</strong>. Um terceiro clique limpa a marcação.</p>
+    <ul class="legenda" aria-label="Estados das disciplinas">
+      <li class="disponivel">Disponível</li>
+      <li class="bloqueada">Bloqueada</li>
+      <li class="cursando">Cursando</li>
+      <li class="concluida">Concluída</li>
+    </ul>
+    <p id="situacao" class="situacao" role="status">Carregando o fluxograma…</p>
+    <div id="fluxograma" role="region" aria-label="Disciplinas por período" tabindex="0"></div>
+    <noscript>Ative o JavaScript para marcar as disciplinas.</noscript>
+    <footer>Guia de pré-requisitos da grade antiga. Consulte a UEMA para conferir a oferta e a matrícula.</footer>
+  </main>
+</body>
+</html>
