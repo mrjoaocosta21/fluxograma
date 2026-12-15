@@ -4,6 +4,8 @@ Guia interativo da grade antiga, baseado em **Fluxograma EngCompUEMA.pdf**. Pres
 
 ## Como usar
 
+Use **Modo escuro** no cabeçalho para alternar o tema. Na primeira visita, o fluxograma segue a preferência do sistema. O navegador guarda o tema escolhido.
+
 | Rótulo | Situação |
 | --- | --- |
 | Disponível | Pode ser marcada como cursando |
@@ -38,4 +40,5 @@ No Windows, se necessário, use `py -m http.server 8000`. Abra [localhost:8000](
 - `js/app.js` contém a interação e o armazenamento.
 - `js/conexoes.js` exibe a cadeia de pré-requisitos e dependentes na grade e na lista navegável.
 - `js/progresso.js` calcula e exibe o progresso por créditos e por horas.
+- `js/tema.js` aplica e guarda a preferência de tema.
 - `dados/grade-antiga.json` contém a transcrição curricular. Os itens em `preRequisitos` usam IDs de outras disciplinas.

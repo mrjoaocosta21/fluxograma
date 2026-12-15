@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fluxograma de Engenharia de Computação · UEMA</title>
+  <script src="./js/tema.js"></script>
   <link rel="stylesheet" href="./css/style.css">
   <script type="module" src="./js/app.js"></script>
 </head>
@@ -11,7 +12,10 @@
   <main>
     <header class="cabecalho">
       <div class="introducao">
-        <p class="contexto">UEMA · Grade 2020</p>
+        <div class="contexto-tema">
+          <p class="contexto">UEMA · Grade 2020</p>
+          <button id="modo-escuro" class="controle" type="button" aria-pressed="false" hidden>Modo escuro</button>
+        </div>
         <h1>Engenharia de Computação</h1>
         <p class="instrucao">Selecione uma disciplina para marcar seu progresso. Use “Ver cadeia de pré-requisitos” para consultar os pré-requisitos e as dependentes.</p>
         <ul class="legenda" aria-label="Estados das disciplinas">
@@ -43,7 +47,7 @@
     </header>
     <div class="barra">
       <div class="acoes" id="acoes" hidden>
-        <button id="modo-conexoes" type="button" aria-pressed="false" aria-controls="fluxograma conexoes">Ver cadeia de pré-requisitos</button>
+        <button id="modo-conexoes" class="controle" type="button" aria-pressed="false" aria-controls="fluxograma conexoes">Ver cadeia de pré-requisitos</button>
         <ul class="legenda legenda-conexoes" id="legenda-conexoes" aria-label="Sentido das setas" hidden>
           <li class="requisitos">Cadeia de pré-requisitos</li>
           <li class="dependentes">Cadeia de dependentes</li>
