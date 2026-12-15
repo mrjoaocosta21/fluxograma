@@ -1,5 +1,23 @@
 const namespaceSvg = 'http://www.w3.org/2000/svg';
 
+function percorrer(inicio, sentido) {
+  const visitados = new Set([inicio]);
+  const fila = [inicio];
+  const arestas = [];
+  const porRequisitos = sentido === 'requisitos';
+
+  for (const atual of fila) {
+    for (const vizinho of atual[sentido]) {
+      arestas.push(porRequisitos ? [vizinho, atual] : [atual, vizinho]);
+      if (visitados.has(vizinho)) continue;
+      visitados.add(vizinho);
+      fila.push(vizinho);
+    }
+  }
+
+  return { itens: fila.slice(1), arestas };
+}
+
 function caminhoEntre(origem, destino, grade, espacoHorizontal, espacoVertical) {
   const a = origem.cartao.getBoundingClientRect();
   const b = destino.cartao.getBoundingClientRect();
@@ -21,7 +39,7 @@ function caminhoEntre(origem, destino, grade, espacoHorizontal, espacoVertical) 
     return `M ${x1} ${y1} H ${corredorSaida} V ${y2} H ${x2}`;
   }
 
-  const corredorChegada = x2 - sentido * espacoHorizontal * 2 / 3;
+  const corredorChegada = x2 - sentido * espacoHorizontal / 3;
   const y = a.bottom - grade.top + espacoVertical / 2;
   return `M ${x1} ${y1} H ${corredorSaida} V ${y} H ${corredorChegada} V ${y2} H ${x2}`;
 }
@@ -45,41 +63,44 @@ export function ativarConexoes(grade, cartoes, aviso) {
   const escritorio = matchMedia('(min-width: 64rem)');
   const botoes = [...cartoes.values()].filter(({ disciplina }) => !disciplina.opcaoOptativa);
   let ativo = false;
-  let selecionada;
+  let selecao;
 
   function desenhar() {
-    trajetos.replaceChildren();
-    if (!selecionada || !escritorio.matches) return;
+    if (!selecao || !escritorio.matches) {
+      trajetos.replaceChildren();
+      return;
+    }
 
     const { columnGap, rowGap } = getComputedStyle(grade);
     const limites = grade.getBoundingClientRect();
-    const arestas = [
-      ...selecionada.requisitos.map(item => [item, selecionada, 'traco-requisito']),
-      ...selecionada.dependentes.map(item => [selecionada, item, 'traco-dependente'])
+    const grupos = [
+      [selecao.requisitos.arestas, 'traco-requisito'],
+      [selecao.dependentes.arestas, 'traco-dependente']
     ];
-    const contornos = [];
-    const linhas = [];
+    const tracos = [];
 
-    for (const [origem, destino, classe] of arestas) {
-      const caminho = caminhoEntre(origem, destino, limites, parseFloat(columnGap), parseFloat(rowGap));
-      contornos.push(criarTraco(caminho, 'contorno-traco'));
-      linhas.push(criarTraco(caminho, classe));
+    for (const [arestas, classe] of grupos) {
+      for (const [origem, destino] of arestas) {
+        const caminho = caminhoEntre(origem, destino, limites, parseFloat(columnGap), parseFloat(rowGap));
+        tracos.push(criarTraco(caminho, 'contorno-traco'), criarTraco(caminho, classe));
+      }
     }
-    trajetos.replaceChildren(...contornos, ...linhas);
+    trajetos.replaceChildren(...tracos);
   }
 
   function posicionarPainel() {
-    if (!selecionada) return;
+    if (!selecao) return;
     if (escritorio.matches) grade.parentElement.after(painel);
-    else selecionada.cartao.after(painel);
+    else selecao.item.cartao.after(painel);
   }
 
-  function preencherLista(lista, itens, mensagemVazia) {
+  function preencherLista(lista, itens, diretas, mensagemVazia) {
     lista.replaceChildren();
 
     for (const item of itens) {
       const linha = document.createElement('li');
-      const rotulo = item.disciplina.nome + ' · ' + item.disciplina.periodo + 'º período';
+      const tipo = diretas.includes(item) ? 'direta' : 'indireta';
+      const rotulo = item.disciplina.nome + ' · ' + item.disciplina.periodo + 'º período · ' + tipo;
       if (item.disciplina.opcaoOptativa) {
         linha.textContent = rotulo;
       } else {
@@ -105,33 +126,35 @@ export function ativarConexoes(grade, cartoes, aviso) {
   }
 
   function limparSelecao() {
-    if (!selecionada) return;
-    selecionada.cartao.classList.remove('conexao-selecionada');
-    selecionada.cartao.setAttribute('aria-pressed', 'false');
-    for (const { cartao } of selecionada.requisitos) cartao.classList.remove('conexao-requisito');
-    for (const { cartao } of selecionada.dependentes) cartao.classList.remove('conexao-dependente');
-    selecionada = undefined;
+    if (!selecao) return;
+    selecao.item.cartao.classList.remove('conexao-selecionada');
+    selecao.item.cartao.setAttribute('aria-pressed', 'false');
+    for (const { cartao } of selecao.requisitos.itens) cartao.classList.remove('conexao-requisito');
+    for (const { cartao } of selecao.dependentes.itens) cartao.classList.remove('conexao-dependente');
+    selecao = undefined;
     painel.hidden = true;
     link.hidden = true;
     trajetos.replaceChildren();
   }
 
   function selecionar(item) {
-    if (selecionada === item) return true;
+    if (selecao?.item === item) return true;
     limparSelecao();
-    selecionada = item;
+    selecao = { item, requisitos: percorrer(item, 'requisitos'), dependentes: percorrer(item, 'dependentes') };
+    const anteriores = selecao.requisitos.itens;
+    const posteriores = selecao.dependentes.itens;
     item.cartao.classList.add('conexao-selecionada');
     item.cartao.setAttribute('aria-pressed', 'true');
-    for (const { cartao } of item.requisitos) cartao.classList.add('conexao-requisito');
-    for (const { cartao } of item.dependentes) cartao.classList.add('conexao-dependente');
+    for (const { cartao } of anteriores) cartao.classList.add('conexao-requisito');
+    for (const { cartao } of posteriores) cartao.classList.add('conexao-dependente');
     nome.textContent = item.disciplina.nome;
-    preencherLista(requisitos, item.requisitos, 'Sem pré-requisitos diretos.');
-    preencherLista(dependentes, item.dependentes, 'Nenhuma disciplina dependente direta.');
+    preencherLista(requisitos, anteriores, item.requisitos, 'Sem pré-requisitos.');
+    preencherLista(dependentes, posteriores, item.dependentes, 'Nenhuma disciplina dependente.');
     posicionarPainel();
     painel.hidden = false;
     link.hidden = false;
-    aviso.textContent = item.disciplina.nome + ' · Pré-requisitos: ' + item.requisitos.length
-      + ' · Dependentes: ' + item.dependentes.length + '.';
+    aviso.textContent = item.disciplina.nome + ' · Pré-requisitos: ' + anteriores.length
+      + ' · Dependentes: ' + posteriores.length + '.';
     desenhar();
     return true;
   }

@@ -10,22 +10,43 @@
 <body>
   <main>
     <header class="cabecalho">
-      <p class="contexto">UEMA · Grade antiga</p>
-      <h1>Engenharia de Computação</h1>
-      <p class="instrucao">Selecione uma disciplina para marcar seu progresso. Use “Ver conexões” para consultar os pré-requisitos e as dependentes.</p>
-      <ul class="legenda" aria-label="Estados das disciplinas">
-        <li class="disponivel">Disponível</li>
-        <li class="bloqueada">Bloqueada</li>
-        <li class="cursando">Cursando</li>
-        <li class="concluida">Concluída</li>
-      </ul>
+      <div class="introducao">
+        <p class="contexto">UEMA · Grade 2020</p>
+        <h1>Engenharia de Computação</h1>
+        <p class="instrucao">Selecione uma disciplina para marcar seu progresso. Use “Ver cadeia de pré-requisitos” para consultar os pré-requisitos e as dependentes.</p>
+        <ul class="legenda" aria-label="Estados das disciplinas">
+          <li class="disponivel">Disponível</li>
+          <li class="bloqueada">Bloqueada</li>
+          <li class="cursando">Cursando</li>
+          <li class="concluida">Concluída</li>
+        </ul>
+      </div>
+      <section id="progresso" class="progresso" aria-labelledby="titulo-progresso" hidden>
+        <h2 id="titulo-progresso">Progresso no curso</h2>
+        <div class="medida-progresso" data-medida="creditos" data-unidade="créditos">
+          <div class="rotulo-progresso">
+            <span id="rotulo-creditos">Créditos concluídos</span>
+            <span class="percentual"></span>
+          </div>
+          <progress value="0" aria-labelledby="rotulo-creditos"></progress>
+          <p class="quantidade"></p>
+        </div>
+        <div class="medida-progresso" data-medida="horas" data-unidade="h">
+          <div class="rotulo-progresso">
+            <span id="rotulo-horas">Horas concluídas</span>
+            <span class="percentual"></span>
+          </div>
+          <progress value="0" aria-labelledby="rotulo-horas"></progress>
+          <p class="quantidade"></p>
+        </div>
+      </section>
     </header>
     <div class="barra">
       <div class="acoes" id="acoes" hidden>
-        <button id="modo-conexoes" type="button" aria-pressed="false" aria-controls="fluxograma conexoes">Ver conexões</button>
+        <button id="modo-conexoes" type="button" aria-pressed="false" aria-controls="fluxograma conexoes">Ver cadeia de pré-requisitos</button>
         <ul class="legenda legenda-conexoes" id="legenda-conexoes" aria-label="Sentido das setas" hidden>
-          <li class="requisitos">Pré-requisito → selecionada</li>
-          <li class="dependentes">Selecionada → dependente</li>
+          <li class="requisitos">Cadeia de pré-requisitos</li>
+          <li class="dependentes">Cadeia de dependentes</li>
         </ul>
         <a href="#conexoes" id="link-conexoes" hidden>Lista de conexões</a>
       </div>
@@ -35,11 +56,8 @@
       <div id="grade">
         <svg class="setas" aria-hidden="true" focusable="false">
           <defs>
-            <marker id="ponta-requisito" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 0 0 L 8 4 L 0 8 Z" class="preenchimento-requisito"/>
-            </marker>
-            <marker id="ponta-dependente" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 0 0 L 8 4 L 0 8 Z" class="preenchimento-dependente"/>
+            <marker id="ponta-conexao" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M 0 0 L 10 5 L 0 10 Z" class="ponta-conexao"/>
             </marker>
           </defs>
           <g id="trajetos"></g>

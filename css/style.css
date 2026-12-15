@@ -8,8 +8,7 @@
   --texto-secundario: #4b576d;
   --borda: #d9e2f1;
   --foco: #245aca;
-  --cor-requisito: #6739a8;
-  --cor-dependente: #08746a;
+  --cor-conexao: #bb2d0e;
 }
 
 * { box-sizing: border-box; }
@@ -23,13 +22,73 @@ main {
 
 .cabecalho {
   display: grid;
-  gap: .5rem;
+  gap: 1rem;
   margin-bottom: .75rem;
   padding: clamp(1rem, 2.5vw, 1.75rem);
   border: 1px solid #dbe5fb;
   border-radius: 1rem;
   background: linear-gradient(110deg, #e9efff, #f4f5ff 64%, #eaf8f5);
 }
+
+.introducao {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+}
+
+.progresso:not([hidden]) {
+  display: grid;
+  gap: .625rem;
+  padding: .875rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: .75rem;
+  background: var(--superficie);
+}
+
+.progresso h2 { font-size: .9375rem; }
+
+.medida-progresso:not([hidden]) {
+  display: grid;
+  gap: .25rem;
+  --cor-progresso: #254d99;
+}
+
+.medida-progresso[data-medida="horas"] { --cor-progresso: #08746a; }
+
+.rotulo-progresso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .125rem .625rem;
+  font-size: .8125rem;
+}
+
+.percentual {
+  color: var(--cor-progresso);
+  font-weight: 700;
+}
+
+.quantidade {
+  color: var(--texto-secundario);
+  font-size: .75rem;
+}
+
+.percentual, .quantidade { font-variant-numeric: tabular-nums; }
+
+.medida-progresso progress {
+  appearance: none;
+  width: 100%;
+  height: .5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #e3eaf5;
+  accent-color: var(--cor-progresso);
+}
+
+.medida-progresso progress::-webkit-progress-bar { background: transparent; }
+.medida-progresso progress::-webkit-progress-value { background: var(--cor-progresso); }
+.medida-progresso progress::-moz-progress-bar { background: var(--cor-progresso); }
 
 .contexto, .instrucao, .legenda, .detalhes, footer {
   color: var(--texto-secundario);
@@ -86,8 +145,7 @@ h1 {
   --borda-cartao: #a9d9bd;
 }
 
-.requisitos { --indicador: var(--cor-requisito); }
-.dependentes { --indicador: var(--cor-dependente); }
+.requisitos, .dependentes { --indicador: var(--cor-conexao); }
 
 .legenda li, .estado {
   display: inline-flex;
@@ -236,13 +294,24 @@ footer {
 
 .setas { display: none; }
 
-.conexao-selecionada { --conexao: var(--foco); }
-.conexao-requisito { --conexao: var(--cor-requisito); }
-.conexao-dependente { --conexao: var(--cor-dependente); }
+.conexao-selecionada {
+  --conexao: #8a270e;
+  --fundo-cartao: #ffdfc9;
+}
+
+.conexao-requisito, .conexao-dependente {
+  --conexao: var(--cor-conexao);
+  --fundo-cartao: #fff3e8;
+}
 
 .cartao:where(.conexao-selecionada, .conexao-requisito, .conexao-dependente) {
   border-color: var(--conexao);
   box-shadow: inset 0 0 0 1px var(--conexao);
+}
+
+.cartao.conexao-requisito {
+  border-style: dashed;
+  box-shadow: none;
 }
 
 .conexoes:not([hidden]) {
@@ -313,6 +382,11 @@ footer {
 }
 
 @media (min-width: 52rem) {
+  .cabecalho {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+    align-items: center;
+  }
+
   #grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -327,14 +401,16 @@ footer {
   .legenda-conexoes li { color: var(--indicador); }
 
   .legenda-conexoes li::before {
-    width: .875rem;
-    height: 0;
+    width: 1.125rem;
+    height: .1875rem;
     border: 0;
-    border-top: 2px solid currentColor;
     border-radius: 0;
+    background: currentColor;
   }
 
-  .legenda-conexoes .requisitos::before { border-top-style: dashed; }
+  .legenda-conexoes .requisitos::before {
+    background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 7px);
+  }
 
   #link-conexoes:not([hidden]) {
     display: inline;
@@ -394,33 +470,27 @@ footer {
 
     .contorno-traco {
       stroke: var(--fundo);
-      stroke-width: 5;
+      stroke-width: 6.5;
     }
 
-    .traco-requisito {
-      stroke: var(--cor-requisito);
-      stroke-width: 2.5;
-      stroke-dasharray: 4 3;
-      marker-end: url(#ponta-requisito);
+    .traco-requisito, .traco-dependente {
+      stroke: var(--cor-conexao);
+      stroke-width: 3;
+      marker-end: url(#ponta-conexao);
     }
 
-    .traco-dependente {
-      stroke: var(--cor-dependente);
-      stroke-width: 2.5;
-      marker-end: url(#ponta-dependente);
-    }
-
-    .preenchimento-requisito { fill: var(--cor-requisito); }
-    .preenchimento-dependente { fill: var(--cor-dependente); }
+    .traco-requisito { stroke-dasharray: 5 4; }
+    .ponta-conexao { fill: var(--cor-conexao); }
   }
 }
 
 @media (forced-colors: active) {
   :root {
     --fundo: Canvas;
-    --cor-requisito: CanvasText;
-    --cor-dependente: CanvasText;
+    --cor-conexao: CanvasText;
   }
+
+  .medida-progresso progress { appearance: auto; }
 
   .legenda li::before, .cartao:where(:not(.opcao)) .estado::before {
     forced-color-adjust: none;

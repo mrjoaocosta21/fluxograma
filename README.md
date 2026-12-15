@@ -11,13 +11,15 @@ Guia interativo da grade antiga, baseado em **Fluxograma EngCompUEMA.pdf**. Pres
 | Cursando | Marcada como em andamento |
 | Concluída | Marcada como finalizada |
 
-Com **Ver conexões** desligado, clique uma vez para marcar **Cursando**, uma segunda vez para marcar **Concluída** e uma terceira vez para tirar a marcação. Ao concluir, o aviso indica quais dependentes acabaram de ficar disponíveis. Tocar em uma disciplina bloqueada mostra o que falta concluir.
+Com **Ver cadeia de pré-requisitos** desligado, clique uma vez para marcar **Cursando**, uma segunda vez para marcar **Concluída** e uma terceira vez para tirar a marcação. Ao concluir, o aviso indica quais dependentes acabaram de ficar disponíveis. Tocar em uma disciplina bloqueada mostra o que falta concluir.
 
-Ative **Ver conexões** e selecione uma disciplina para consultar os vínculos diretos. A seta roxa tracejada sai do pré-requisito e chega à disciplina selecionada. A seta verde sai da selecionada e aponta para uma dependente, que ainda pode ter outros requisitos. No celular e no tablet, a consulta aparece junto ao cartão, com setas e nomes. Selecione um nome na lista para consultar as conexões daquela disciplina.
+Ative **Ver cadeia de pré-requisitos** e selecione uma disciplina para realçar todos os seus pré-requisitos e todas as suas dependentes, diretas ou indiretas. No desktop, as setas em laranja-avermelhado apontam do pré-requisito para a dependente em cada etapa da cadeia. A linha tracejada indica a cadeia de pré-requisitos e a contínua, a de dependentes. A lista identifica os vínculos diretos e indiretos. No celular e no tablet, ela aparece junto ao cartão. Selecione um nome na lista para consultar as conexões daquela disciplina.
 
 Ao tirar uma conclusão, o fluxograma recalcula os bloqueios e preserva as marcações das outras disciplinas. As opções de optativas aparecem nos períodos do PDF. Registre a conclusão nas vagas **Optativa I** e **Optativa II**.
 
 O navegador guarda as marcações localmente, incluindo as conclusões da versão anterior quando o projeto é aberto no mesmo endereço e porta. A disponibilidade indica o cumprimento dos pré-requisitos. A UEMA informa a oferta e confirma a matrícula.
+
+O painel **Progresso no curso** calcula dois percentuais a partir dos componentes concluídos. Os totais da grade são 225 créditos e 3.915 horas, conforme a Tabela 6 do PPC. As vagas **Optativa I** e **Optativa II** já entram nessas somas.
 
 ## Executar no VS Code
 
@@ -34,5 +36,6 @@ No Windows, se necessário, use `py -m http.server 8000`. Abra [localhost:8000](
 - `index.html` contém o cabeçalho, a legenda e a área do fluxograma.
 - `css/style.css` define o layout responsivo e os indicadores de estado.
 - `js/app.js` contém a interação e o armazenamento.
-- `js/conexoes.js` exibe os vínculos diretos na grade e na lista navegável.
+- `js/conexoes.js` exibe a cadeia de pré-requisitos e dependentes na grade e na lista navegável.
+- `js/progresso.js` calcula e exibe o progresso por créditos e por horas.
 - `dados/grade-antiga.json` contém a transcrição curricular. Os itens em `preRequisitos` usam IDs de outras disciplinas.

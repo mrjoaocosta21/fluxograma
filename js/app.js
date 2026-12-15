@@ -1,4 +1,5 @@
 import { ativarConexoes } from './conexoes.js';
+import { montarProgresso } from './progresso.js';
 
 const chave = 'engcomp:progresso:grade-antiga';
 const grade = document.querySelector('#grade');
@@ -40,6 +41,7 @@ function criar(tag, texto, classe) {
 
 function montarFluxograma(disciplinas) {
   const { concluidas, cursando } = lerMarcacoes();
+  const atualizarProgresso = montarProgresso(disciplinas, concluidas);
   const cartoes = new Map();
 
   function requisitosPendentes(disciplina) {
@@ -91,6 +93,7 @@ function montarFluxograma(disciplinas) {
     }
 
     atualizarCartoes();
+    atualizarProgresso();
     try {
       localStorage.setItem(chave, JSON.stringify({
         versao: 1,
@@ -142,6 +145,7 @@ function montarFluxograma(disciplinas) {
     });
   }
   atualizarCartoes();
+  atualizarProgresso();
 }
 
 try {
