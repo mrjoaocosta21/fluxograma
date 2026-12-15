@@ -12,7 +12,7 @@
       "nome": "Leitura e Produção Textual",
       "periodo": 1,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -21,7 +21,7 @@
       "nome": "Matemática Discreta",
       "periodo": 1,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -30,7 +30,7 @@
       "nome": "Cálculo Diferencial e Integral de uma variável",
       "periodo": 1,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -39,7 +39,7 @@
       "nome": "Algoritmos",
       "periodo": 1,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -48,7 +48,7 @@
       "nome": "Geometria Analítica e Álgebra Linear",
       "periodo": 1,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -57,7 +57,7 @@
       "nome": "Química Geral",
       "periodo": 1,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -66,7 +66,7 @@
       "nome": "Metodologia Científica",
       "periodo": 2,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -75,7 +75,7 @@
       "nome": "Fundamentos de Mecânica, Calor e Ondas",
       "periodo": 2,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 5,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "calculo-1"
@@ -86,7 +86,7 @@
       "nome": "Economia e Responsabilidade Socioambiental",
       "periodo": 2,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -95,7 +95,7 @@
       "nome": "Cálculo Diferencial e Integral de várias variáveis",
       "periodo": 2,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "calculo-1"
@@ -106,7 +106,7 @@
       "nome": "Linguagem de Programação",
       "periodo": 2,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "algoritmos"
@@ -117,7 +117,7 @@
       "nome": "Expressão Gráfica",
       "periodo": 2,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "geometria-algebra"
@@ -128,7 +128,7 @@
       "nome": "Mecânica dos Sólidos",
       "periodo": 3,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "mecanica-calor-ondas"
@@ -139,7 +139,7 @@
       "nome": "Fundamentos de Eletricidade, Magnetismo e Óptica",
       "periodo": 3,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 5,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "mecanica-calor-ondas"
@@ -150,18 +150,18 @@
       "nome": "Estatística e Métodos Estocásticos",
       "periodo": 3,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "calculo-2"
       ]
     },
     {
-      "id": "calculo-numerico",
-      "nome": "Cálculo Numérico",
+      "id": "calculo-numerico-basico",
+      "nome": "Cálculo Numérico Básico",
       "periodo": 3,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "calculo-2"
@@ -172,7 +172,7 @@
       "nome": "Equações Diferenciais e Aplicações",
       "periodo": 3,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "calculo-2"
@@ -183,7 +183,7 @@
       "nome": "Estrutura de Dados Básica",
       "periodo": 3,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "linguagem-programacao"
@@ -194,7 +194,7 @@
       "nome": "Fenômenos de Transportes",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "mecanica-calor-ondas"
@@ -205,7 +205,7 @@
       "nome": "Fundamentos de Física Moderna",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "eletricidade-magnetismo"
@@ -216,7 +216,7 @@
       "nome": "Circuitos Elétricos",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "eletricidade-magnetismo"
@@ -227,10 +227,10 @@
       "nome": "Cálculo Numérico Avançado",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
-        "calculo-numerico"
+        "calculo-numerico-basico"
       ]
     },
     {
@@ -238,7 +238,7 @@
       "nome": "Variáveis Complexas",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "equacoes-diferenciais"
@@ -249,7 +249,7 @@
       "nome": "Estrutura de Dados Avançada",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "estrutura-dados-basica"
@@ -260,7 +260,7 @@
       "nome": "Ciência e Tecnologia dos Materiais",
       "periodo": 4,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "quimica"
@@ -271,7 +271,7 @@
       "nome": "Redes de Computadores Básica",
       "periodo": 5,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -280,7 +280,7 @@
       "nome": "Eletrônica Analógica",
       "periodo": 5,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "circuitos-eletricos"
@@ -291,7 +291,7 @@
       "nome": "Eletrônica Digital",
       "periodo": 5,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "circuitos-eletricos"
@@ -302,7 +302,7 @@
       "nome": "Análise e Processamento de Sinais",
       "periodo": 5,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 6,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "variaveis-complexas"
@@ -313,7 +313,7 @@
       "nome": "Banco de Dados",
       "periodo": 5,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 5,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "estrutura-dados-avancada"
@@ -324,7 +324,7 @@
       "nome": "Programação Orientada a Objetos",
       "periodo": 5,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "estrutura-dados-avancada"
@@ -335,7 +335,7 @@
       "nome": "Arquitetura e Organização de Computadores",
       "periodo": 5,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -344,7 +344,7 @@
       "nome": "Redes de Computadores Avançada",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "redes-basica"
@@ -355,7 +355,7 @@
       "nome": "Engenharia Eletromagnética",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "eletricidade-magnetismo"
@@ -366,7 +366,7 @@
       "nome": "Microprocessadores e Microcontroladores",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "eletronica-digital"
@@ -377,7 +377,7 @@
       "nome": "Controle Clássico",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "sinais"
@@ -388,7 +388,7 @@
       "nome": "Princípios de Comunicações",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "sinais"
@@ -399,7 +399,7 @@
       "nome": "Engenharia de Software",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -408,7 +408,7 @@
       "nome": "Sistemas Operacionais",
       "periodo": 6,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "arquitetura-computadores"
@@ -419,7 +419,7 @@
       "nome": "Cinemática dos Mecanismos",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "mecanica-solidos"
@@ -430,7 +430,7 @@
       "nome": "Computação Gráfica",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": []
     },
@@ -439,7 +439,7 @@
       "nome": "Sistemas Embarcados",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "microprocessadores"
@@ -450,7 +450,7 @@
       "nome": "Comunicações Digitais",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "principios-comunicacoes"
@@ -461,7 +461,7 @@
       "nome": "Inteligência Artificial",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "estrutura-dados-avancada"
@@ -472,7 +472,7 @@
       "nome": "Análise e Projeto de Sistemas",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "engenharia-software"
@@ -483,7 +483,7 @@
       "nome": "Teoria da Computação e Compiladores",
       "periodo": 7,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "estrutura-dados-basica"
@@ -494,7 +494,7 @@
       "nome": "Infraestrutura de Cabeamento Elétrico e Lógico",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "redes-avancada"
@@ -505,7 +505,7 @@
       "nome": "Instrumentação Eletrônica",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "microprocessadores"
@@ -516,7 +516,7 @@
       "nome": "Automação Industrial",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "microprocessadores",
@@ -528,7 +528,7 @@
       "nome": "Redes de Comunicações Ópticas",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "comunicacoes-digitais"
@@ -539,7 +539,7 @@
       "nome": "Sistemas Inteligentes",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "inteligencia-artificial"
@@ -550,7 +550,7 @@
       "nome": "Visão Computacional",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "inteligencia-artificial"
@@ -561,7 +561,7 @@
       "nome": "Gestão de Projetos",
       "periodo": 8,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "engenharia-software"
@@ -572,7 +572,7 @@
       "nome": "Projeto de Trabalho de Conclusão de Curso",
       "periodo": 9,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 4,
       "tipo": "tcc",
       "preRequisitos": [
         "metodologia"
@@ -583,7 +583,7 @@
       "nome": "Estágio I",
       "periodo": 9,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 2,
       "tipo": "estagio",
       "preRequisitos": []
     },
@@ -592,7 +592,7 @@
       "nome": "Sistemas de Comunicação Móvel e de Rádio Acesso",
       "periodo": 9,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "obrigatoria",
       "preRequisitos": [
         "comunicacoes-digitais"
@@ -603,7 +603,7 @@
       "nome": "Optativa I",
       "periodo": 9,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": []
     },
@@ -612,7 +612,7 @@
       "nome": "Optativa II",
       "periodo": 9,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": []
     },
@@ -621,7 +621,7 @@
       "nome": "Libras",
       "periodo": 9,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": [],
       "opcaoOptativa": true,
@@ -643,7 +643,7 @@
       "nome": "Estágio II",
       "periodo": 10,
       "cargaHoraria": 90,
-      "creditos": null,
+      "creditos": 2,
       "tipo": "estagio",
       "preRequisitos": [
         "estagio-1"
@@ -654,7 +654,7 @@
       "nome": "Atividade Complementar",
       "periodo": 10,
       "cargaHoraria": 45,
-      "creditos": null,
+      "creditos": 1,
       "tipo": "atividade-complementar",
       "preRequisitos": []
     },
@@ -663,7 +663,7 @@
       "nome": "Controle Moderno",
       "periodo": 10,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": [],
       "opcaoOptativa": true
@@ -673,7 +673,7 @@
       "nome": "Sistemas Distribuídos",
       "periodo": 10,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": [],
       "opcaoOptativa": true
@@ -683,7 +683,7 @@
       "nome": "Robótica",
       "periodo": 10,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": [],
       "opcaoOptativa": true
@@ -693,7 +693,7 @@
       "nome": "Tópicos Emergentes",
       "periodo": 10,
       "cargaHoraria": 60,
-      "creditos": null,
+      "creditos": 3,
       "tipo": "optativa",
       "preRequisitos": [],
       "opcaoOptativa": true

@@ -1,5 +1,7 @@
+import { ativarConexoes } from './conexoes.js';
+
 const chave = 'engcomp:progresso:grade-antiga';
-const fluxograma = document.querySelector('#fluxograma');
+const grade = document.querySelector('#grade');
 const aviso = document.querySelector('#situacao');
 
 const nomesEstado = {
@@ -9,13 +11,18 @@ const nomesEstado = {
   concluida: 'Concluída'
 };
 
+function lerIds(ids) {
+  if (!Array.isArray(ids)) return new Set();
+  return new Set(ids.map(id => id === 'calculo-numerico' ? 'calculo-numerico-basico' : id));
+}
+
 function lerMarcacoes() {
   try {
     const registro = JSON.parse(localStorage.getItem(chave));
     if (registro?.versao === 1) {
       return {
-        concluidas: new Set(Array.isArray(registro.concluidas) ? registro.concluidas : []),
-        cursando: new Set(Array.isArray(registro.cursando) ? registro.cursando : [])
+        concluidas: lerIds(registro.concluidas),
+        cursando: lerIds(registro.cursando)
       };
     }
   } catch {
@@ -33,7 +40,6 @@ function criar(tag, texto, classe) {
 
 function montarFluxograma(disciplinas) {
   const { concluidas, cursando } = lerMarcacoes();
-  const nomes = new Map(disciplinas.map(d => [d.id, d.nome]));
   const cartoes = new Map();
 
   function requisitosPendentes(disciplina) {
@@ -47,7 +53,8 @@ function montarFluxograma(disciplinas) {
   }
 
   function atualizarCartoes() {
-    for (const [disciplina, { cartao, rotulo }] of cartoes) {
+    for (const { disciplina, cartao, rotulo } of cartoes.values()) {
+      if (disciplina.opcaoOptativa) continue;
       const atual = estado(disciplina);
       cartao.className = 'cartao ' + atual;
       rotulo.textContent = nomesEstado[atual];
@@ -59,7 +66,7 @@ function montarFluxograma(disciplinas) {
     const atual = estado(disciplina);
     if (atual === 'bloqueada') {
       aviso.textContent = 'Para liberar ' + nome + ', conclua: '
-        + requisitosPendentes(disciplina).map(id => nomes.get(id)).join(', ') + '.';
+        + requisitosPendentes(disciplina).map(id => cartoes.get(id)?.disciplina.nome ?? id).join(', ') + '.';
       return;
     }
 
@@ -69,14 +76,15 @@ function montarFluxograma(disciplinas) {
       cursando.delete(id);
       mensagem = nome + ' · Marcações atualizadas.';
     } else if (atual === 'cursando') {
-      const dependentesBloqueadas = [...cartoes.keys()].filter(d =>
-        d.preRequisitos.includes(id) && estado(d) === 'bloqueada'
-      );
+      const dependentesBloqueadas = cartoes.get(id).dependentes
+        .filter(({ disciplina }) => !disciplina.opcaoOptativa && estado(disciplina) === 'bloqueada');
       cursando.delete(id);
       concluidas.add(id);
-      const liberadas = dependentesBloqueadas.filter(d => estado(d) === 'disponivel');
+      const liberadas = dependentesBloqueadas
+        .filter(({ disciplina }) => estado(disciplina) === 'disponivel')
+        .map(({ disciplina }) => disciplina.nome);
       mensagem = nome + ' · Concluída.'
-        + (liberadas.length ? ' Liberou: ' + liberadas.map(d => d.nome).join(', ') + '.' : '');
+        + (liberadas.length ? ' Liberou: ' + liberadas.join(', ') + '.' : '');
     } else {
       cursando.add(id);
       mensagem = nome + ' · Cursando.';
@@ -103,29 +111,49 @@ function montarFluxograma(disciplinas) {
       const opcao = disciplina.opcaoOptativa;
       const cartao = criar(opcao ? 'div' : 'button', '', opcao ? 'cartao opcao' : 'cartao');
       cartao.style.setProperty('--linha', disciplina.linha ?? indice + 2);
-      const conteudo = criar('span', '', 'conteudo');
+      const detalhes = criar('span', '', 'detalhes');
       const rotulo = criar('span', opcao ? 'Opção de optativa' : '', 'estado');
-      conteudo.append(criar('span', disciplina.nome, 'nome'), rotulo);
-      cartao.append(criar('span', disciplina.cargaHoraria + ' h', 'horas'), conteudo);
+      detalhes.append(rotulo, criar('span', disciplina.cargaHoraria + ' h', 'horas'));
+      cartao.append(criar('span', disciplina.nome, 'nome'), detalhes);
       periodo.append(cartao);
 
       if (!opcao) {
         cartao.type = 'button';
-        cartao.addEventListener('click', () => marcar(disciplina));
-        cartoes.set(disciplina, { cartao, rotulo });
       }
+      cartoes.set(disciplina.id, { disciplina, cartao, rotulo, requisitos: [], dependentes: [] });
     });
-    fluxograma.append(periodo);
+    grade.append(periodo);
+  }
+
+  for (const item of cartoes.values()) {
+    for (const id of item.disciplina.preRequisitos) {
+      const requisito = cartoes.get(id);
+      if (!requisito) continue;
+      item.requisitos.push(requisito);
+      requisito.dependentes.push(item);
+    }
+  }
+
+  const consultarConexoes = ativarConexoes(grade, cartoes, aviso);
+  for (const item of cartoes.values()) {
+    if (item.disciplina.opcaoOptativa) continue;
+    item.cartao.addEventListener('click', () => {
+      if (!consultarConexoes(item)) marcar(item.disciplina);
+    });
   }
   atualizarCartoes();
-  aviso.textContent = 'Veja em branco as disciplinas disponíveis pelos pré-requisitos.';
 }
 
 try {
   const resposta = await fetch('./dados/grade-antiga.json');
   if (!resposta.ok) throw new Error('Fluxograma indisponível');
-  const grade = await resposta.json();
-  montarFluxograma(grade.disciplinas);
+  const dados = await resposta.json();
+  if (dados.disciplinas.length) {
+    montarFluxograma(dados.disciplinas);
+    aviso.textContent = '';
+  } else {
+    aviso.textContent = 'Nenhuma disciplina encontrada nesta grade.';
+  }
 } catch {
   aviso.textContent = 'Não foi possível carregar o fluxograma. Abra o projeto pelo servidor local indicado no README.';
 }

@@ -9,21 +9,56 @@
 </head>
 <body>
   <main>
-    <header>
+    <header class="cabecalho">
+      <p class="contexto">UEMA · Grade antiga</p>
       <h1>Engenharia de Computação</h1>
-      <p>UEMA · Fluxograma da grade antiga</p>
+      <p class="instrucao">Selecione uma disciplina para marcar seu progresso. Use “Ver conexões” para consultar os pré-requisitos e as dependentes.</p>
+      <ul class="legenda" aria-label="Estados das disciplinas">
+        <li class="disponivel">Disponível</li>
+        <li class="bloqueada">Bloqueada</li>
+        <li class="cursando">Cursando</li>
+        <li class="concluida">Concluída</li>
+      </ul>
     </header>
-    <p class="instrucao">Clique para marcar <strong>Cursando</strong>. Clique de novo para marcar <strong>Concluída</strong>. Um terceiro clique limpa a marcação.</p>
-    <ul class="legenda" aria-label="Estados das disciplinas">
-      <li class="disponivel">Disponível</li>
-      <li class="bloqueada">Bloqueada</li>
-      <li class="cursando">Cursando</li>
-      <li class="concluida">Concluída</li>
-    </ul>
-    <p id="situacao" class="situacao" role="status">Carregando o fluxograma…</p>
-    <div id="fluxograma" role="region" aria-label="Disciplinas por período" tabindex="0"></div>
+    <div class="barra">
+      <div class="acoes" id="acoes" hidden>
+        <button id="modo-conexoes" type="button" aria-pressed="false" aria-controls="fluxograma conexoes">Ver conexões</button>
+        <ul class="legenda legenda-conexoes" id="legenda-conexoes" aria-label="Sentido das setas" hidden>
+          <li class="requisitos">Pré-requisito → selecionada</li>
+          <li class="dependentes">Selecionada → dependente</li>
+        </ul>
+        <a href="#conexoes" id="link-conexoes" hidden>Lista de conexões</a>
+      </div>
+      <p id="situacao" class="situacao" role="status">Carregando o fluxograma…</p>
+    </div>
+    <div id="fluxograma" role="region" aria-label="Disciplinas por período" tabindex="0">
+      <div id="grade">
+        <svg class="setas" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="ponta-requisito" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M 0 0 L 8 4 L 0 8 Z" class="preenchimento-requisito"/>
+            </marker>
+            <marker id="ponta-dependente" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M 0 0 L 8 4 L 0 8 Z" class="preenchimento-dependente"/>
+            </marker>
+          </defs>
+          <g id="trajetos"></g>
+        </svg>
+      </div>
+    </div>
+    <section id="conexoes" class="conexoes" aria-labelledby="disciplina-conexoes" tabindex="-1" hidden>
+      <div class="grupo-conexoes requisitos">
+        <p id="rotulo-requisitos">Pré-requisitos</p>
+        <ul id="lista-requisitos" aria-labelledby="rotulo-requisitos"></ul>
+      </div>
+      <h2 id="disciplina-conexoes"></h2>
+      <div class="grupo-conexoes dependentes">
+        <p id="rotulo-dependentes">Disciplinas dependentes</p>
+        <ul id="lista-dependentes" aria-labelledby="rotulo-dependentes"></ul>
+      </div>
+    </section>
     <noscript>Ative o JavaScript para marcar as disciplinas.</noscript>
-    <footer>Guia de pré-requisitos da grade antiga. Consulte a UEMA para conferir a oferta e a matrícula.</footer>
+    <footer>Consulte a UEMA para confirmar a oferta de disciplinas e a matrícula.</footer>
   </main>
 </body>
 </html>
